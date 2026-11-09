@@ -162,7 +162,7 @@ if has("win64") || has("win32") || has("win16")
     command! MaximizeWindow simalt ~x
     set clipboard=unnamed
 else
-    set guifont=Fantasque\ Sans\ Mono:h10
+    set guifont=Fantasque\ Sans\ Mono
     let vimfilesdir = "~/.vim/backup/"
     let s:p4root = "/home/nalderso/p4workspace/"
     " silent execute '!rm "~/.vim/backup/*~"'
