@@ -1,13 +1,7 @@
 local callback
-local clickCallback
 local stopped = {}
 local killed = {}
-local menu = {
-    setTitle = function(self, title) self.title = title end,
-    setTooltip = function(self, tooltip) self.tooltip = tooltip end,
-    setClickCallback = function(_, fn) clickCallback = fn end,
-    delete = function(self) self.deleted = true end,
-}
+local menubarCreated = false
 local currentApps = {}
 local watcher = {
     start = function(self) self.running = true; return self end,
@@ -32,14 +26,8 @@ local mockHs = {
     },
     menubar = {
         new = function()
-            local item = {
-                setTitle = function(self, title) self.title = title end,
-                setTooltip = function(self, tooltip) self.tooltip = tooltip end,
-                setClickCallback = function(_, fn) clickCallback = fn end,
-                delete = function(self) self.deleted = true end,
-            }
-            menu = item
-            return item
+            menubarCreated = true
+            return {}
         end,
     },
 }
@@ -64,7 +52,7 @@ local existingMusic = app("com.apple.Music")
 currentApps["com.apple.Music"] = { existingMusic }
 musicBlocker.start()
 assert(watcher.running)
-assert(menu.title == "♫" and menu.tooltip == "Music and iTunes blocked")
+assert(not menubarCreated, "Starting must not create a menu bar item")
 assert(killed[1] == "com.apple.Music", "Starting enabled must stop already-running Music")
 
 local music = app("com.apple.Music")
@@ -80,18 +68,10 @@ callback("Other", mockHs.application.watcher.launching, app("com.example.Other")
 callback("Music", 1, music)
 assert(#killed == count, "Other apps and non-launching events must pass through")
 
-clickCallback()
-assert(menu.title == "♪" and menu.tooltip == "Music and iTunes allowed")
-count = #killed
-callback("Music", mockHs.application.watcher.launching, music)
-assert(#killed == count, "Disabled blocker must allow launches")
-
-clickCallback()
-assert(menu.title == "♫" and menu.tooltip == "Music and iTunes blocked")
-assert(#killed > count, "Re-enabling must stop already-running Music")
-
-local priorWatcher, priorMenu = watcher, menu
+local priorWatcher = watcher
 musicBlocker.start()
-assert(not priorWatcher.running and priorMenu.deleted, "Restart must clean up prior watcher and menu")
+assert(not priorWatcher.running, "Restart must stop the previous watcher")
+assert(watcher.running, "Restart must start a new watcher")
+assert(not menubarCreated, "Restart must not create a menu bar item")
 
 print("Music blocker tests passed")
