@@ -22,5 +22,9 @@ keybind = cmd+a=unbind
 keybind = cmd+d=unbind
 keybind = cmd+n=unbind
 
+# Karabiner maps Home/End to cmd+arrows, which key-remap turns into ctrl+arrows.
+keybind = ctrl+left=text:\x1b[H
+keybind = ctrl+right=text:\x1b[F
+
 # word-wise cursor movement/delete
 keybind = alt+backspace=text:\x17
