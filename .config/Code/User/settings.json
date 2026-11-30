@@ -386,4 +386,5 @@
         "monokai.theme-monokai-pro-vscode": true
     },
     "remote.autoForwardPortsSource": "hybrid",
+    "editor.accessibilitySupport": "off",
 }
