@@ -1227,7 +1227,8 @@
                                             "^com\\.citrix\\.XenAppViewer$",
                                             "^com\\.parallels\\.desktop\\.console$",
                                             "^com\\.vmware\\.fusion$",
-                                            "^org\\.virtualbox\\.app\\.VirtualBoxVM$"
+                                            "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                                            "^com\\.apple\\.finder$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
