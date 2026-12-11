@@ -5,11 +5,13 @@ local workspaceSwitch = require("workspace_switch")
 local windowLayout = require("window_layout")
 local compose = require("compose")
 local musicBlocker = require("music_blocker")
+local appearanceToggle = require("appearance_toggle")
 
 workspaceSwitch.start({ velocity = 2000 })
 windowLayout.start()
 compose.start(require("compose_sequences"))
 musicBlocker.start()
+appearanceToggle.start()
 
 dragScroll.start({
 	sensitivity = 1.5,
